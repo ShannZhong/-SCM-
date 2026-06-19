@@ -343,9 +343,9 @@ npm run dev
 
 ## 联系方式
 
-- **项目维护者**：YJY-XYYC
-- **GitHub 仓库**：<https://github.com/YJY-XYYC/scm>
-- **问题反馈**：<https://github.com/YJY-XYYC/scm/issues>
+- **项目维护者**：ShannZhong
+- **GitHub 仓库**：<https://github.com/ShannZhong/-SCM->
+- **问题反馈**：<https://github.com/ShannZhong/-SCM-/issues>
 
 ## 更新日志
 
