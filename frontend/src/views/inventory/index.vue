@@ -1707,7 +1707,7 @@ const handleExport = () => {
 }
 
 // 图片上传相关
-const uploadUrl = import.meta.env.VITE_API_URL + '/upload'
+const uploadUrl = (import.meta.env.VITE_API_URL || '') + '/upload'
 
 const beforeUpload = (file) => {
   const isImage = file && file.type && file.type.startsWith('image/')
@@ -1766,7 +1766,7 @@ const getImageUrl = (imagePath) => {
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath
   }
-  return import.meta.env.VITE_API_URL + imagePath
+  return (import.meta.env.VITE_API_URL || '') + imagePath
 }
 
 // 处理禁用状态变化

@@ -13,7 +13,7 @@ import request from '@/utils/request'
  */
 export function getMaterials(params) {
   return request({
-    url: '/scm/api/material/list',
+    url: '/material/list',
     method: 'get',
     params
   })
@@ -26,7 +26,7 @@ export function getMaterials(params) {
  */
 export function getMaterialById(id) {
   return request({
-    url: `/scm/api/material/${id}`,
+    url: `/material/${id}`,
     method: 'get'
   })
 }
@@ -45,7 +45,7 @@ export function getMaterialById(id) {
  */
 export function createMaterial(data) {
   return request({
-    url: '/scm/api/material',
+    url: '/material',
     method: 'post',
     data
   })
@@ -65,7 +65,7 @@ export function createMaterial(data) {
  */
 export function updateMaterial(data) {
   return request({
-    url: '/scm/api/material',
+    url: '/material',
     method: 'put',
     data
   })
@@ -79,7 +79,7 @@ export function updateMaterial(data) {
  */
 export function updateMaterialStatus(id, status) {
   return request({
-    url: `/scm/api/material/${id}/status`,
+    url: `/material/${id}/status`,
     method: 'put',
     data: { status }
   })
@@ -92,7 +92,7 @@ export function updateMaterialStatus(id, status) {
  */
 export function deleteMaterial(id) {
   return request({
-    url: `/scm/api/material/${id}`,
+    url: `/material/${id}`,
     method: 'delete'
   })
 }
@@ -104,7 +104,7 @@ export function deleteMaterial(id) {
  */
 export function batchDeleteMaterials(ids) {
   return request({
-    url: '/scm/api/material/batch',
+    url: '/material/batch',
     method: 'delete',
     data: { ids }
   })

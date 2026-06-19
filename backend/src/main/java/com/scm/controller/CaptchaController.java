@@ -20,7 +20,7 @@ import java.io.IOException;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/captcha")
+@RequestMapping("/captcha")
 public class CaptchaController {
     
     @Autowired
@@ -29,19 +29,22 @@ public class CaptchaController {
     @GetMapping("/generate")
     public void generateCaptcha(HttpServletRequest request, HttpServletResponse response) {
         try {
-            log.info("Captcha generation request received");
+            log.info("Captcha generation request received from IP: {}", request.getRemoteAddr());
             
             // 生成验证码
             String code = CaptchaUtil.generateCode();
             log.info("Generated captcha code: {}", code);
             
-            // 获取sessionId作为验证码存储的key
-            String sessionId = request.getSession().getId();
-            log.info("Session ID: {}", sessionId);
+            // 生成一个唯一的token作为验证码存储的key
+            String token = java.util.UUID.randomUUID().toString();
+            log.info("Generated captcha token: {}", token);
             
             // 使用AuthService保存验证码
-            authService.saveCaptcha(sessionId, code);
-            log.info("Captcha saved for session: {}", sessionId);
+            authService.saveCaptcha(token, code);
+            log.info("Captcha saved successfully for token: {}", token);
+            
+            // 将token作为响应头返回
+            response.setHeader("X-Captcha-Token", token);
             
             // 设置响应头
             response.setContentType("image/png");

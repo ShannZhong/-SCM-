@@ -1401,26 +1401,19 @@ const initCategorySunburstChart = async () => {
 // 处理窗口大小变化
 const handleResize = () => {
   try {
-    if (salesChart.value) {
-      salesChart.value.resize()
-    }
-    if (orderTrendChart.value) {
-      orderTrendChart.value.resize()
-    }
-    if (categoryChart.value) {
-      categoryChart.value.resize()
-    }
-    if (categorySunburstChart.value) {
-      categorySunburstChart.value.resize()
-    }
-    // 处理仪表盘实例的大小变化
+    const charts = [salesChart.value, orderTrendChart.value, categoryChart.value, categorySunburstChart.value]
+    charts.forEach(chart => {
+      if (chart && typeof chart.resize === 'function' && chart.getOption()) {
+        chart.resize()
+      }
+    })
     Object.values(gaugeInstances.value).forEach(instance => {
-      if (instance) {
+      if (instance && typeof instance.resize === 'function' && instance.getOption()) {
         instance.resize()
       }
     })
   } catch (error) {
-    console.error('图表 resize 失败:', error)
+    // 静默处理
   }
 }
 
@@ -1725,22 +1718,22 @@ watch(() => statistics.value, (newVal) => {
     const { userGauge, orderGauge, productGauge, salesGauge } = gaugeInstances.value
     if (userGauge) {
       userGauge.setOption({
-        series: [{ data: [{ value: newVal.userCount }] }]
+        series: [{ type: 'gauge', data: [{ value: newVal.userCount }] }]
       })
     }
     if (orderGauge) {
       orderGauge.setOption({
-        series: [{ data: [{ value: newVal.orderCount }] }]
+        series: [{ type: 'gauge', data: [{ value: newVal.orderCount }] }]
       })
     }
     if (productGauge) {
       productGauge.setOption({
-        series: [{ data: [{ value: newVal.productCount }] }]
+        series: [{ type: 'gauge', data: [{ value: newVal.productCount }] }]
       })
     }
     if (salesGauge) {
       salesGauge.setOption({
-        series: [{ data: [{ value: newVal.totalSales }] }]
+        series: [{ type: 'gauge', data: [{ value: newVal.totalSales }] }]
       })
     }
   })

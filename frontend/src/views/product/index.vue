@@ -331,7 +331,7 @@ const stockRules = {
 }
 
 // 上传相关
-const uploadUrl = import.meta.env.VITE_API_URL + '/upload'
+const uploadUrl = (import.meta.env.VITE_API_URL || '') + '/upload'
 const beforeUpload = (file) => {
   const isImage = file.type.startsWith('image/')
   const isLt2M = file.size / 1024 / 1024 < 2

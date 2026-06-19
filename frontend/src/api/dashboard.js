@@ -9,7 +9,7 @@ export function getStatistics(type = 'week', start = null, end = null) {
     params.end = end
   }
   return request({
-    url: '/api/dashboard/statistics',
+    url: '/dashboard/statistics',
     method: 'get',
     params
   })
@@ -18,7 +18,7 @@ export function getStatistics(type = 'week', start = null, end = null) {
 // 获取订单趋势
 export function getOrderTrend(type = 'week') {
   return request({
-    url: '/api/dashboard/order-trend',
+    url: '/dashboard/order-trend',
     method: 'get',
     params: { type }
   })
@@ -27,7 +27,7 @@ export function getOrderTrend(type = 'week') {
 // 获取用户分布
 export function getUserDistribution() {
   return request({
-    url: '/api/dashboard/user-distribution',
+    url: '/dashboard/user-distribution',
     method: 'get'
   })
 }
@@ -35,7 +35,7 @@ export function getUserDistribution() {
 // 获取商品分类分布
 export function getCategoryDistribution() {
   return request({
-    url: '/api/dashboard/category-distribution',
+    url: '/dashboard/category-distribution',
     method: 'get'
   })
 }
@@ -43,7 +43,7 @@ export function getCategoryDistribution() {
 // 获取最近活动
 export function getRecentActivities() {
   return request({
-    url: '/api/dashboard/recent-activities',
+    url: '/dashboard/recent-activities',
     method: 'get'
   })
 }
@@ -57,7 +57,7 @@ export function getSalesTrend(type = 'week', start = null, end = null) {
     params.end = end
   }
   return request({
-    url: '/api/dashboard/sales-trend',
+    url: '/dashboard/sales-trend',
     method: 'get',
     params
   })

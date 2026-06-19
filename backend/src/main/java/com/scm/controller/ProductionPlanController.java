@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/scm/api/production-plan")
+@RequestMapping("/production-plan")
 public class ProductionPlanController {
     
     @Autowired

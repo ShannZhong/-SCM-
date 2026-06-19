@@ -279,7 +279,7 @@ export default {
     const router = useRouter()
     const userStore = useUserStore()
     // API基础URL
-    const apiUrl = import.meta.env.VITE_API_URL
+    const apiUrl = import.meta.env.VITE_API_URL || ''
     // 搜索表单
     const searchForm = reactive({
       name: '',

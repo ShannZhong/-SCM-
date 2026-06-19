@@ -27,7 +27,7 @@ import java.util.Map;
 import java.time.DayOfWeek;
 
 @RestController
-@RequestMapping("/api/dashboard")
+@RequestMapping("/dashboard")
 public class DashboardController {
     private static final Logger log = LoggerFactory.getLogger(DashboardController.class);
     

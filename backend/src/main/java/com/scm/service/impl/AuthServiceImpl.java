@@ -26,8 +26,16 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public String login(String username, String password, String captcha, String sessionId) {
         // 验证验证码
+        log.info("Login attempt - sessionId: {}, captcha input: {}", sessionId, captcha);
+        log.info("Captcha cache size: {}", CAPTCHA_CACHE.size());
+        if (CAPTCHA_CACHE.containsKey(sessionId)) {
+            log.info("Stored captcha for session {}: {}", sessionId, CAPTCHA_CACHE.get(sessionId));
+        } else {
+            log.warn("No captcha found for session: {}", sessionId);
+        }
+        
         if (!validateCaptcha(sessionId, captcha)) {
-            log.error("Invalid captcha for session: {}", sessionId);
+            log.error("Invalid captcha for session: {}, input: {}", sessionId, captcha);
             throw new RuntimeException("验证码错误");
         }
         

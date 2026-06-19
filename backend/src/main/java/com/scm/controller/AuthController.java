@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/auth")
 public class AuthController {
     
     @Autowired
@@ -25,22 +25,23 @@ public class AuthController {
         try {
             log.info("Login request received: {}", loginDTO);
             
-            // 获取sessionId（使用sessionId作为验证码存储的key）
-            String sessionId = request.getSession().getId();
+            // 使用验证码token来验证
+            String captchaToken = loginDTO.getCaptchaToken();
+            log.info("Login request - captchaToken: {}", captchaToken);
             
             // 使用新的登录方法，包含验证码验证
             String loginResult = authService.login(
                 loginDTO.getUsername(), 
                 loginDTO.getPassword(), 
                 loginDTO.getCaptcha(), 
-                sessionId
+                captchaToken
             );
             
             Map<String, Object> data = new HashMap<>();
             data.put("result", loginResult);
             return Result.success(data);
         } catch (Exception e) {
-            log.error("Login failed", e);
+            log.error("Login failed: {}", e.getMessage());
             return Result.error(e.getMessage());
         }
     }

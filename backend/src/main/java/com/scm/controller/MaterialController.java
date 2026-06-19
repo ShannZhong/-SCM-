@@ -14,7 +14,7 @@ import java.util.Map;
  * 物料管理控制器
  */
 @RestController
-@RequestMapping("/scm/api/material")
+@RequestMapping("/material")
 public class MaterialController {
 
     @Autowired

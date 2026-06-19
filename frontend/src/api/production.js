@@ -12,7 +12,7 @@ import request from '@/utils/request'
  */
 export function getProductionPlans(params) {
   return request({
-    url: '/scm/api/production-plan/list',
+    url: '/production-plan/list',
     method: 'get',
     params
   })
@@ -25,7 +25,7 @@ export function getProductionPlans(params) {
  */
 export function getProductionPlanById(id) {
   return request({
-    url: `/scm/api/production-plan/${id}`,
+    url: `/production-plan/${id}`,
     method: 'get'
   })
 }
@@ -42,7 +42,7 @@ export function getProductionPlanById(id) {
  */
 export function createProductionPlan(data) {
   return request({
-    url: '/scm/api/production-plan',
+    url: '/production-plan',
     method: 'post',
     data
   })
@@ -61,7 +61,7 @@ export function createProductionPlan(data) {
  */
 export function updateProductionPlan(data) {
   return request({
-    url: '/scm/api/production-plan',
+    url: '/production-plan',
     method: 'put',
     data
   })
@@ -75,7 +75,7 @@ export function updateProductionPlan(data) {
  */
 export function updateProductionPlanStatus(id, status) {
   return request({
-    url: `/scm/api/production-plan/status/${id}`,
+    url: `/production-plan/status/${id}`,
     method: 'put',
     params: { status }
   })
@@ -88,7 +88,7 @@ export function updateProductionPlanStatus(id, status) {
  */
 export function deleteProductionPlan(id) {
   return request({
-    url: `/scm/api/production-plan/${id}`,
+    url: `/production-plan/${id}`,
     method: 'delete'
   })
 }
@@ -100,7 +100,7 @@ export function deleteProductionPlan(id) {
  */
 export function batchDeleteProductionPlans(ids) {
   return request({
-    url: '/scm/api/production/batch',
+    url: '/production/batch',
     method: 'delete',
     data: { ids }
   })

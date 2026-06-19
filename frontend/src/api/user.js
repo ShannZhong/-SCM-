@@ -3,7 +3,7 @@ import request from '@/utils/request'
 export function login(data) {
   // 调用后端真实登录API
   return request({
-    url: '/api/auth/login',
+    url: '/auth/login',
     method: 'post',
     data: data
   })
@@ -13,7 +13,7 @@ export function getInfo(username) {
   // 调用后端获取用户信息API
   // 直接接受username参数，更直观且灵活
   return request({
-    url: '/api/user/info',
+    url: '/user/info',
     method: 'get',
     params: {
       username: username
@@ -24,7 +24,7 @@ export function getInfo(username) {
 // 退出登录
 export function logout() {
   return request({
-    url: '/api/auth/logout',
+    url: '/auth/logout',
     method: 'post'
   })
 }
@@ -32,7 +32,7 @@ export function logout() {
 // 获取用户列表
 export function getUserList(params) {
   return request({
-    url: '/api/user/list',
+    url: '/user/list',
     method: 'get',
     params: {
       pageNum: params.pageNum || 1,
@@ -45,7 +45,7 @@ export function getUserList(params) {
 // 获取用户详情
 export function getUserDetail(id) {
   return request({
-    url: `/api/user/${id}`,
+    url: `/user/${id}`,
     method: 'get'
   })
 }
@@ -53,7 +53,7 @@ export function getUserDetail(id) {
 // 新增用户
 export function addUser(data) {
   return request({
-    url: '/api/user',
+    url: '/user',
     method: 'post',
     data
   })
@@ -62,7 +62,7 @@ export function addUser(data) {
 // 更新用户
 export function updateUser(data) {
   return request({
-    url: '/api/user',
+    url: '/user',
     method: 'put',
     data
   })
@@ -71,7 +71,7 @@ export function updateUser(data) {
 // 删除用户
 export function deleteUser(id) {
   return request({
-    url: `/api/user/${id}`,
+    url: `/user/${id}`,
     method: 'delete'
   })
 }
@@ -79,7 +79,7 @@ export function deleteUser(id) {
 // 重置用户密码
 export function resetUserPassword(id) {
   return request({
-    url: `/api/user/${id}/password`,
+    url: `/user/${id}/password`,
     method: 'put'
   })
 }
@@ -87,7 +87,7 @@ export function resetUserPassword(id) {
 // 更新用户状态
 export function updateUserStatus(id, status) {
   return request({
-    url: `/api/user/${id}/status`,
+    url: `/user/${id}/status`,
     method: 'put',
     params: { status }
   })
@@ -96,7 +96,7 @@ export function updateUserStatus(id, status) {
 // 获取用户菜单权限
 export function getUserPermissions(username) {
   return request({
-    url: '/api/user/permissions',
+    url: '/user/permissions',
     method: 'get',
     params: { username }
   })
@@ -105,7 +105,7 @@ export function getUserPermissions(username) {
 // 获取用户详情
 export function getUserInfo(id) {
   return request({
-    url: `/api/user/${id}`,
+    url: `/user/${id}`,
     method: 'get'
   })
 }
@@ -113,7 +113,7 @@ export function getUserInfo(id) {
 // 修改密码
 export function updatePassword(data) {
   return request({
-    url: '/api/user/password',
+    url: '/user/password',
     method: 'put',
     data
   })

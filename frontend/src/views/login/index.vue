@@ -49,6 +49,7 @@
             @click="refreshCaptcha"
             style="cursor: pointer; height: 40px; border-radius: 4px;"
             alt="验证码"
+            crossorigin="use-credentials"
           />
         </div>
       </el-form-item>
@@ -83,7 +84,8 @@ const loginFormRef = ref(null)
 const loginForm = ref({
   username: '',
   password: '',
-  captcha: ''
+  captcha: '',
+  captchaToken: ''
 })
 
 // 添加表单验证规则
@@ -102,6 +104,9 @@ const loginRules = {
 const handleLogin = async () => {
   try {
     await loginFormRef.value.validate()
+    
+    // 设置验证码token
+    loginForm.value.captchaToken = captchaToken.value
     
     loading.value = true
     console.log('登录表单数据:', loginForm.value)
@@ -160,10 +165,26 @@ const passwordVisible = ref(false)
 
 // 验证码相关
 const captchaUrl = ref('')
+const captchaToken = ref('')
 
-// 刷新验证码（走Vite代理，确保与登录请求共享同一个JSESSIONID）
-const refreshCaptcha = () => {
-  captchaUrl.value = `/api/captcha/generate?timestamp=${Date.now()}`
+// 刷新验证码
+const refreshCaptcha = async () => {
+  try {
+    console.log('开始刷新验证码...')
+    const response = await fetch(`/scm/api/captcha/generate?timestamp=${Date.now()}`, {
+      credentials: 'include'
+    })
+    console.log('验证码请求响应状态:', response.status)
+    console.log('响应头:', response.headers)
+    // 获取验证码token
+    captchaToken.value = response.headers.get('X-Captcha-Token')
+    console.log('Captcha token:', captchaToken.value)
+    const blob = await response.blob()
+    captchaUrl.value = URL.createObjectURL(blob)
+    console.log('验证码图片URL已更新')
+  } catch (error) {
+    console.error('刷新验证码失败:', error)
+  }
 }
 
 // 页面加载时刷新验证码
